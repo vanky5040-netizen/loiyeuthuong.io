@@ -3,531 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học Tiếng Anh Hiện Đại | Starter & Pro</title>
+    <title>Một Điều Đặc Biệt...</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải font Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tải icon (cho nút gửi chat) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <script>
-        // Tùy chỉnh màu sắc của Tailwind
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        // Sử dụng màu indigo làm màu chủ đạo mới
-                        primary: {
-                            light: '#67e8f9', // cyan-300
-                            DEFAULT: '#06b6d4', // cyan-500
-                            dark: '#0e7490', // cyan-700
-                        },
-                        secondary: {
-                            DEFAULT: '#4f46e5', // indigo-600
-                            dark: '#3730a3', // indigo-800
-                        }
-                    },
-                },
-            },
-        };
-    </script>
-    
     <style>
-        /* Sử dụng font Inter làm font chữ mặc định */
+        /* Thêm font chữ lãng mạn (tùy chọn) */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;700&display=swap');
+        
         body {
             font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth; /* Cuộn mượt khi nhấp vào link neo */
+            /* Hiệu ứng gradient nền màu hồng phấn */
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
         }
         
-        /* CSS cho nút trắc nghiệm */
-        .answer-btn {
-            @apply w-full text-left p-3 border border-gray-300 rounded-lg transition-all duration-200 hover:bg-gray-50 hover:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/50;
-        }
-        
-        /* Tùy chỉnh cho video responsive */
-        .aspect-w-16 {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
-        }
-        .aspect-w-16 iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        /* Font chữ viết tay cho tiêu đề */
+        .font-handwriting {
+            font-family: 'Great Vibes', cursive;
         }
 
-        /* CSS cho cửa sổ chat AI */
-        #chat-window {
-            height: 400px;
-            overflow-y: auto;
-            scroll-behavior: smooth;
+        /* Hiệu ứng trái tim đập */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
         }
-        .chat-message {
-            @apply p-3 rounded-lg mb-3 max-w-[85%];
-        }
-        .chat-user {
-            @apply bg-secondary text-white rounded-br-none ml-auto;
-        }
-        .chat-bot {
-            @apply bg-gray-200 text-gray-800 rounded-bl-none;
-        }
-        .chat-loading {
-            @apply bg-gray-200 text-gray-500 italic rounded-bl-none;
+        .heart-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 min-h-screen">
+<body class="flex items-center justify-center min-h-screen">
 
-    <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center">
-            <h1 class="text-2xl md:text-3xl font-bold text-secondary">
-                EnglishPro
-            </h1>
-            <div class="flex space-x-3 sm:space-x-6 text-sm sm:text-base">
-                <a href="#lessons" class="text-gray-600 hover:text-secondary font-medium transition-colors">Bài học</a>
-                <a href="#youtube-channels" class="text-gray-600 hover:text-secondary font-medium transition-colors">Kênh YouTube</a>
-                <a href="#business-english" class="text-gray-600 hover:text-secondary font-medium transition-colors">Tiếng Anh đi làm</a>
-                <a href="#gemini-chat" class="text-gray-600 hover:text-secondary font-medium transition-colors">Luyện nói AI</a>
-            </div>
-        </nav>
-    </header>
+    <div id="confession-card" class="bg-white/90 p-8 sm:p-12 rounded-2xl shadow-2xl text-center max-w-sm w-full mx-4 backdrop-blur-sm">
+        
+        <!-- Trái tim đang đập -->
+        <div class="text-red-500 text-7xl mb-6 heart-pulse">
+            ❤️
+        </div>
 
-    <!-- Main Content -->
-    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- Tiêu đề -->
+        <h1 class="font-handwriting text-5xl text-rose-600 mb-4">
+            Gửi cậu...
+        </h1>
 
-        <!-- Phần Chào mừng -->
-        <section class="bg-gradient-to-r from-secondary to-indigo-800 text-white p-8 md:p-12 rounded-lg shadow-lg mb-16 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Chào mừng đến với EnglishPro!</h2>
-            <p class="text-lg md:text-xl text-indigo-100 max-w-3xl mx-auto">
-                Nền tảng của bạn để bắt đầu và nâng cao kỹ năng Tiếng Anh, từ cơ bản đến chuyên nghiệp.
-            </p>
-        </section>
+        <!-- Lời nhắn chính -->
+        <p id="message" class="text-gray-700 text-lg sm:text-xl mb-8">
+            Tớ thích cậu. Rất, rất nhiều.
+            <br>
+            Làm người yêu tớ nhé?
+        </p>
 
-        <!-- Phần Luyện nói với AI Gemini -->
-        <section id="gemini-chat" class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Luyện nói với AI (Gemini)</h2>
-            <div class="bg-white rounded-lg shadow-xl overflow-hidden border border-gray-200">
-                <div class="p-4 bg-gray-50 border-b">
-                    <h3 class="font-bold text-lg text-secondary">Gia sư AI của bạn</h3>
-                    <p class="text-sm text-gray-600">Hãy gõ "Hello" để bắt đầu luyện tập hội thoại. AI sẽ trả lời bằng tiếng Anh đơn giản.</p>
-                </div>
-                <!-- Cửa sổ chat -->
-                <div id="chat-window" class="p-4 md:p-6 space-y-4 bg-white">
-                    <!-- Tin nhắn mẫu của bot -->
-                    <div class="chat-message chat-bot">
-                        Hi there! I'm your AI tutor. Let's practice some English. How are you today?
-                    </div>
-                    <!-- Tin nhắn sẽ được thêm vào đây bằng JS -->
-                </div>
-                <!-- Vùng nhập liệu -->
-                <div class="p-4 bg-gray-50 border-t flex space-x-3">
-                    <input type="text" id="chat-input" placeholder="Nhập tin nhắn của bạn..." class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent">
-                    <button id="send-btn" class="bg-secondary text-white px-5 py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-colors shadow-md active:scale-95">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
+        <!-- Các nút bấm -->
+        <div id="buttons" class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button id="btn-yes" class="bg-rose-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:bg-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-opacity-75">
+                Đồng ý! 🥰
+            </button>
+            <button id="btn-no" class="bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-full shadow-md transform transition hover:scale-95 hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 text-sm">
+                Không... 😟
+            </button>
+        </div>
+    </div>
 
-        <!-- Phần Kênh YouTube Đề Xuất (Cơ bản) -->
-        <section id="youtube-channels" class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Kênh YouTube Cho Người Mới Bắt Đầu</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Kênh 1 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/06b6d4/FFFFFF?text=VOA+Learning+English" alt="VOA Learning English" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">VOA Learning English</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Tin tức với từ vựng đơn giản, tốc độ chậm, rất tốt cho luyện nghe cơ bản.
-                        </p>
-                        <a href="https://www.youtube.com/@VOALearningEnglish" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
+    <!-- Tin nhắn khi đồng ý -->
+    <div id="success-message" class="hidden bg-white/90 p-12 rounded-2xl shadow-2xl text-center max-w-sm w-full mx-4 backdrop-blur-sm">
+        <div class="text-red-500 text-7xl mb-6">
+            🎉
+        </div>
+        <h1 class="font-handwriting text-5xl text-rose-600 mb-4">
+            Tuyệt vời!
+        </h1>
+        <p class="text-gray-700 text-xl">
+            Tớ vui lắm! Hẹn hò với tớ nhé! ❤️
+        </p>
+    </div>
 
-                <!-- Kênh 2 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/10B981/FFFFFF?text=BBC+Learning+English" alt="BBC Learning English" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">BBC Learning English</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Các bài học ngắn về ngữ pháp, từ vựng, phát âm (Giọng Anh-Anh).
-                        </p>
-                        <a href="https://www.youtube.com/@bbclearningenglish" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Kênh 3 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/EF4444/FFFFFF?text=Rachel's+English" alt="Rachel's English" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">Rachel's English</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Tập trung sâu vào phát âm và ngữ điệu (Giọng Anh-Mỹ).
-                        </p>
-                        <a href="https://www.youtube.com/@RachelsEnglish" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Phần Tiếng Anh cho người đi làm -->
-        <section id="business-english" class="mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Tiếng Anh cho người đi làm (Business English)</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Kênh 4 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/f97316/FFFFFF?text=Business+English+Pod" alt="Business English Pod" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">Business English Pod</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Bài học chuyên sâu về họp, thuyết trình, phỏng vấn và từ vựng công sở.
-                        </p>
-                        <a href="https://www.youtube.com/@BusinessEnglishPod" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Kênh 5 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/ec4899/FFFFFF?text=JenniferESL" alt="JenniferESL" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">JenniferESL</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Nhiều playlist hữu ích, bao gồm cả tiếng Anh thương mại và viết email.
-                        </p>
-                        <a href="https://www.youtube.com/@JenniferESL" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Kênh 6 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-                    <img src="https://placehold.co/600x400/8b5cf6/FFFFFF?text=English+with+Lucy" alt="English with Lucy" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <h3 class="font-bold text-xl mb-2">English with Lucy</h3>
-                        <p class="text-gray-600 text-base mb-4">
-                            Cải thiện phát âm, từ vựng trang trọng và kỹ năng giao tiếp chuyên nghiệp.
-                        </p>
-                        <a href="https://www.youtube.com/@EnglishwithLucy" target="_blank" rel="noopener noreferrer" class="font-medium text-secondary hover:text-secondary-dark transition-colors">
-                            Đến kênh &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Phần Bài học & Trắc nghiệm -->
-        <section id="lessons">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">Bài học & Trắc nghiệm</h2>
-
-            <!-- Bài 1: Chào hỏi -->
-            <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8 border border-gray-200">
-                <h3 class="text-xl md:text-2xl font-bold mb-4 text-primary-dark">Bài 1: Chào hỏi cơ bản (Basic Greetings)</h3>
-                
-                <!-- Video bài học -->
-                <div class="aspect-w-16 mb-6 rounded-lg overflow-hidden shadow-inner border">
-                    <iframe src="https://www.youtube.com/embed/S-t82t0nC-E" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-
-                <!-- Phần trắc nghiệm -->
-                <div id="quiz-1" class="quiz-container mt-6">
-                    <h4 class="font-semibold text-lg mb-4 text-gray-800">Kiểm tra nhanh:</h4>
-                    
-                    <!-- Câu hỏi 1 -->
-                    <div class="mb-6">
-                        <p class="font-medium text-lg mb-3">1. How do you say "Xin chào" in English?</p>
-                        <div class="flex flex-col space-y-2">
-                            <button class="answer-btn" onclick="checkAnswer(this, 'correct', 'q1')">Hello</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q1')">Goodbye</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q1')">Thank you</button>
-                        </div>
-                    </div>
-
-                    <!-- Câu hỏi 2 -->
-                    <div class="mb-6">
-                        <p class="font-medium text-lg mb-3">2. What is a common response to "How are you?"</p>
-                        <div class="flex flex-col space-y-2">
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q2')">My name is...</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q2')">Hello</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'correct', 'q2')">I'm fine, thank you.</button>
-                        </div>
-                    </div>
-
-                     <!-- Câu hỏi 3 -->
-                     <div class="mb-6">
-                        <p class="font-medium text-lg mb-3">3. Khi gặp ai đó vào buổi tối (evening), bạn nên nói:</p>
-                        <div class="flex flex-col space-y-2">
-                            <button class="answer-btn" onclick="checkAnswer(this, 'correct', 'q3')">Good evening</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q3')">Good morning</button>
-                            <button class="answer-btn" onclick="checkAnswer(this, 'incorrect', 'q3')">Good night</button>
-                        </div>
-                    </div>
-
-                    <!-- Kết quả -->
-                    <div id="quiz-1-result" class="hidden mt-6 p-4 rounded-md font-medium text-base"></div>
-
-                    <!-- Nút nộp bài & Đặt lại -->
-                    <div class="flex space-x-4">
-                        <button onclick="submitQuiz('quiz-1', 3)" class="mt-4 bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors text-base shadow-md active:scale-95">
-                            Nộp bài & Xem kết quả
-                        </button>
-                        <button onclick="resetQuiz('quiz-1')" class="mt-4 bg-gray-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors text-base shadow-md active:scale-95">
-                            Làm lại
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 p-8 text-center mt-12">
-        <p>&copy; 2025 EnglishPro. Nâng bước thành công của bạn.</p>
-    </footer>
-
-    <!-- JavaScript (Trắc nghiệm & Chat AI) -->
     <script>
-        // --- PHẦN LOGIC TRẮC NGHIỆM ---
+        const confessionCard = document.getElementById('confession-card');
+        const successMessage = document.getElementById('success-message');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const message = document.getElementById('message');
+        const buttons = document.getElementById('buttons');
 
-        /**
-         * Hàm này được gọi khi người dùng nhấp vào một câu trả lời.
-         */
-        function checkAnswer(buttonEl, correctness, questionGroup) {
-            const groupButtons = document.querySelectorAll(`button[onclick*="'${questionGroup}'"]`);
-            
-            // Xóa trạng thái "đã chọn" của các nút khác trong nhóm
-            groupButtons.forEach(btn => {
-                btn.classList.remove('ring-2', 'ring-secondary', 'font-semibold');
-                btn.dataset.selected = 'false';
-            });
-
-            // Đánh dấu nút được nhấp
-            buttonEl.classList.add('ring-2', 'ring-secondary', 'font-semibold');
-            buttonEl.dataset.selected = correctness; // Lưu 'correct' hoặc 'incorrect'
-        }
-
-        /**
-         * Hàm nộp bài trắc nghiệm.
-         */
-        function submitQuiz(quizId, totalQuestions) {
-            const quizContainer = document.getElementById(quizId);
-            const resultEl = document.getElementById(`${quizId}-result`);
-            let score = 0;
-            
-            // Khóa tất cả các nút
-            const allButtons = quizContainer.querySelectorAll('.answer-btn');
-            allButtons.forEach(btn => btn.disabled = true);
-
-            for (let i = 1; i <= totalQuestions; i++) {
-                const groupButtons = quizContainer.querySelectorAll(`button[onclick*="'q${i}'"]`);
-                const correctButton = quizContainer.querySelector(`button[onclick*="'q${i}'"][onclick*="'correct'"]`);
-                const selectedButton = quizContainer.querySelector(`button[onclick*="'q${i}'"][data-selected="correct"], button[onclick*="'q${i}'"][data-selected="incorrect"]`);
-
-                // Xóa các lớp cũ (ngoại trừ lớp ring đã chọn)
-                groupButtons.forEach(btn => {
-                    btn.classList.remove('bg-green-200', 'border-green-500', 'bg-red-200', 'border-red-500');
-                });
-
-                if (selectedButton) {
-                    if (selectedButton.dataset.selected === 'correct') {
-                        score++;
-                        selectedButton.classList.add('bg-green-200', 'border-green-500');
-                    } else {
-                        selectedButton.classList.add('bg-red-200', 'border-red-500');
-                        // Hiển thị câu trả lời đúng
-                        if(correctButton) {
-                            correctButton.classList.add('bg-green-200', 'border-green-500');
-                        }
-                    }
-                } else {
-                     // Nếu người dùng không chọn, vẫn đánh dấu câu đúng
-                     if(correctButton) {
-                        correctButton.classList.add('bg-green-200', 'border-green-500');
-                     }
-                }
-            }
-
-            // Hiển thị kết quả
-            resultEl.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-blue-100', 'text-blue-800', 'bg-red-100', 'text-red-800');
-            let message = '';
-            if (score === totalQuestions) {
-                message = `🎉 Tuyệt vời! Bạn đã trả lời đúng tất cả ${score} / ${totalQuestions} câu!`;
-                resultEl.classList.add('bg-green-100', 'text-green-800');
-            } else if (score >= totalQuestions / 2) {
-                message = `👍 Khá tốt! Bạn đã trả lời đúng ${score} / ${totalQuestions} câu.`;
-                resultEl.classList.add('bg-blue-100', 'text-blue-800');
-            } else {
-                message = `😥 Cần ôn tập thêm! Bạn chỉ trả lời đúng ${score} / ${totalQuestions} câu.`;
-                resultEl.classList.add('bg-red-100', 'text-red-800');
-            }
-            resultEl.innerHTML = message;
-            resultEl.classList.remove('hidden');
-        }
-
-        /**
-         * Hàm đặt lại (reset) bài trắc nghiệm.
-         */
-        function resetQuiz(quizId) {
-            const quizContainer = document.getElementById(quizId);
-            const resultEl = document.getElementById(`${quizId}-result`);
-            
-            // Ẩn kết quả
-            resultEl.classList.add('hidden');
-            resultEl.innerHTML = '';
-
-            // Mở khóa tất cả các nút và xóa style
-            const allButtons = quizContainer.querySelectorAll('.answer-btn');
-            allButtons.forEach(btn => {
-                btn.disabled = false;
-                btn.classList.remove('ring-2', 'ring-secondary', 'font-semibold', 'bg-green-200', 'border-green-500', 'bg-red-200', 'border-red-500');
-                delete btn.dataset.selected;
-            });
-        }
-
-
-        // --- PHẦN LOGIC CHAT AI (GEMINI) ---
-
-        // Lấy các phần tử DOM
-        const chatWindow = document.getElementById('chat-window');
-        const chatInput = document.getElementById('chat-input');
-        const sendBtn = document.getElementById('send-btn');
-
-        // Gắn sự kiện
-        sendBtn.addEventListener('click', sendMessage);
-        chatInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
+        // Khi bấm nút "Đồng ý"
+        btnYes.addEventListener('click', () => {
+            confessionCard.classList.add('hidden');
+            successMessage.classList.remove('hidden');
         });
 
-        /**
-         * Hàm gửi tin nhắn của người dùng và gọi API
-         */
-        async function sendMessage() {
-            const userMessage = chatInput.value.trim();
-            if (userMessage === '') return; // Không gửi tin nhắn rỗng
-
-            // Thêm tin nhắn của người dùng vào UI
-            addMessageToChatWindow(userMessage, 'user');
-            chatInput.value = ''; // Xóa input
-
-            // Thêm chỉ báo đang tải
-            const loadingEl = addMessageToChatWindow('Typing...', 'bot-loading');
-
-            try {
-                // Gọi API Gemini
-                const botResponse = await callGeminiAPI(userMessage);
-                
-                // Xóa chỉ báo đang tải
-                loadingEl.remove();
-                
-                // Thêm tin nhắn của bot vào UI
-                addMessageToChatWindow(botResponse, 'bot');
-
-            } catch (error) {
-                // Xử lý lỗi
-                loadingEl.remove();
-                addMessageToChatWindow('Sorry, I seem to be having trouble right now. Please try again later.', 'bot');
-                console.error('Error calling Gemini API:', error);
-            }
-        }
-
-        /**
-         * Thêm tin nhắn vào cửa sổ chat
-         * @param {string} message - Nội dung tin nhắn
-         * @param {'user' | 'bot' | 'bot-loading'} sender - Người gửi
-         */
-        function addMessageToChatWindow(message, sender) {
-            const messageEl = document.createElement('div');
-            messageEl.classList.add('chat-message', `chat-${sender}`);
-            messageEl.textContent = message;
-            
-            chatWindow.appendChild(messageEl);
-            
-            // Tự động cuộn xuống tin nhắn mới nhất
-            chatWindow.scrollTop = chatWindow.scrollHeight;
-            return messageEl;
-        }
-
-        /**
-         * Hàm tiện ích Retry (Thử lại) với Exponential Backoff
-         */
-        async function retryWithBackoff(fn, retries = 3, delay = 1000) {
-            try {
-                return await fn();
-            } catch (error) {
-                if (retries > 0) {
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    return retryWithBackoff(fn, retries - 1, delay * 2);
-                } else {
-                    throw error;
-                }
-            }
-        }
-
-        /**
-         * Gọi API Gemini (gemini-2.5-flash-preview-09-2025)
-         * @param {string} userQuery - Tin nhắn của người dùng
-         */
-        async function callGeminiAPI(userQuery) {
-            const apiKey = ""; // Canvas sẽ tự động cung cấp
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-
-            // Hướng dẫn hệ thống: AI đóng vai gia sư tiếng Anh
-            const systemPrompt = "You are a friendly and patient English tutor. The user is a Vietnamese beginner learning English. Your goal is to have a simple, encouraging conversation. Speak in simple English. Gently correct the user's major mistakes, but prioritize keeping the conversation flowing. Ask simple questions to encourage them to practice.";
-
-            const payload = {
-                contents: [
-                    { parts: [{ text: userQuery }] }
-                ],
-                systemInstruction: {
-                    parts: [{ text: systemPrompt }]
-                },
-            };
-
-            const apiCall = async () => {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.json();
-            };
-
-            // Gọi API với cơ chế thử lại
-            const result = await retryWithBackoff(apiCall);
-            
-            // Xử lý kết quả trả về
-            const candidate = result.candidates?.[0];
-            if (candidate && candidate.content?.parts?.[0]?.text) {
-                return candidate.content.parts[0].text;
-            } else {
-                // Xử lý trường hợp không có nội dung trả về
-                throw new Error('Invalid API response structure');
-            }
-        }
+        // Khi bấm nút "Không"
+        btnNo.addEventListener('click', () => {
+            // Thay đổi lời nhắn và ẩn nút "Không"
+            message.innerHTML = "Không sao... Dù sao tớ cũng rất vui vì đã dám nói ra! 😊";
+            buttons.innerHTML = ''; // Xóa cả 2 nút cho đơn giản
+        });
     </script>
 
 </body>
